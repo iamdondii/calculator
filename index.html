@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Free Financial Freedom Calculator - Calculate when you can achieve financial independence and early retirement (FIRE). Plan your path to financial freedom with our interactive FIRE calculator.">
+    <meta name="keywords" content="FIRE calculator, financial freedom calculator, early retirement calculator, financial independence calculator, retirement planning, FIRE movement">
+    <meta name="author" content="StedoCLI">
+    <meta property="og:title" content="Financial Freedom Calculator - FIRE Calculator">
+    <meta property="og:description" content="Calculate when you can achieve financial independence and retire early. Free interactive FIRE calculator with detailed projections.">
+    <meta property="og:type" content="website">
+    <title>Financial Freedom Calculator - FIRE Calculator | Free Retirement Planning Tool</title>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- Chart.js for visualizations -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+
+    <!-- Google AdSense - Replace with your AdSense code -->
+    <!-- <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXX" crossorigin="anonymous"></script> -->
+</head>
+<body>
+    <!-- Header Ad Space -->
+    <div class="ad-space ad-header" id="ad-header">
+        <!-- AdSense Header Ad Unit -->
+        <!-- Recommended: 728x90 Leaderboard or Responsive -->
+    </div>
+
+    <header>
+        <div class="container">
+            <h1>💰 Financial Freedom Calculator</h1>
+            <p class="tagline">Calculate Your Path to Financial Independence & Early Retirement (FIRE)</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Introduction Section -->
+        <section class="intro-section">
+            <h2>When Can You Achieve Financial Freedom?</h2>
+            <p>Use this free FIRE calculator to determine when you can achieve financial independence and retire early. Simply enter your current financial situation, and we'll show you exactly when you can stop working and live off your investments.</p>
+        </section>
+
+        <!-- Calculator Input Section -->
+        <section class="calculator-section">
+            <div class="calculator-grid">
+                <!-- Left Column: Inputs -->
+                <div class="input-column">
+                    <h3>Your Current Situation</h3>
+
+                    <div class="input-group">
+                        <label for="currentAge">Current Age</label>
+                        <input type="number" id="currentAge" value="30" min="18" max="100">
+                        <span class="unit">years</span>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="currentSavings">Current Savings/Investments</label>
+                        <input type="number" id="currentSavings" value="50000" min="0" step="1000">
+                        <span class="unit">$</span>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="monthlyIncome">Monthly After-Tax Income</label>
+                        <input type="number" id="monthlyIncome" value="5000" min="0" step="100">
+                        <span class="unit">$/month</span>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="monthlyExpenses">Monthly Expenses</label>
+                        <input type="number" id="monthlyExpenses" value="3000" min="0" step="100">
+                        <span class="unit">$/month</span>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="monthlySavings">Monthly Savings/Investments</label>
+                        <input type="number" id="monthlySavings" value="2000" min="0" step="100" readonly>
+                        <span class="unit">$/month</span>
+                        <small>Calculated: Income - Expenses</small>
+                    </div>
+
+                    <h3 style="margin-top: 30px;">Investment Assumptions</h3>
+
+                    <div class="input-group">
+                        <label for="returnRate">Expected Annual Return</label>
+                        <input type="number" id="returnRate" value="8" min="0" max="20" step="0.5">
+                        <span class="unit">%</span>
+                        <small>Historical S&P 500 average: ~10%</small>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="inflationRate">Expected Inflation Rate</label>
+                        <input type="number" id="inflationRate" value="3" min="0" max="10" step="0.5">
+                        <span class="unit">%</span>
+                        <small>Historical average: ~3%</small>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="withdrawalRate">Safe Withdrawal Rate</label>
+                        <input type="number" id="withdrawalRate" value="4" min="1" max="10" step="0.5">
+                        <span class="unit">%</span>
+                        <small>4% Rule: Industry standard</small>
+                    </div>
+
+                    <button class="calculate-btn" onclick="calculate()">Calculate My Financial Freedom</button>
+                </div>
+
+                <!-- Sidebar Ad Space -->
+                <div class="ad-space ad-sidebar" id="ad-sidebar">
+                    <!-- AdSense Sidebar Ad Unit -->
+                    <!-- Recommended: 300x600 or 300x250 -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Results Section -->
+        <section class="results-section" id="results" style="display: none;">
+            <h2>Your Financial Freedom Timeline</h2>
+
+            <div class="results-grid">
+                <div class="result-card primary">
+                    <div class="result-icon">🎯</div>
+                    <div class="result-content">
+                        <h3>Financial Freedom Age</h3>
+                        <div class="result-value" id="freedomAge">--</div>
+                        <p class="result-detail" id="freedomYears">-- years from now</p>
+                    </div>
+                </div>
+
+                <div class="result-card">
+                    <div class="result-icon">💎</div>
+                    <div class="result-content">
+                        <h3>FIRE Number</h3>
+                        <div class="result-value" id="fireNumber">$--</div>
+                        <p class="result-detail">Your target nest egg</p>
+                    </div>
+                </div>
+
+                <div class="result-card">
+                    <div class="result-icon">📅</div>
+                    <div class="result-content">
+                        <h3>Retirement Date</h3>
+                        <div class="result-value" id="retirementDate">--/--</div>
+                        <p class="result-detail">Target FIRE date</p>
+                    </div>
+                </div>
+
+                <div class="result-card">
+                    <div class="result-icon">💵</div>
+                    <div class="result-content">
+                        <h3>Annual Passive Income</h3>
+                        <div class="result-value" id="passiveIncome">$--</div>
+                        <p class="result-detail">At retirement</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chart Section -->
+            <div class="chart-section">
+                <h3>Wealth Growth Projection</h3>
+                <canvas id="growthChart"></canvas>
+            </div>
+
+            <!-- Milestones -->
+            <div class="milestones-section">
+                <h3>Your Milestones</h3>
+                <div id="milestones"></div>
+            </div>
+
+            <!-- Tips Section -->
+            <div class="tips-section">
+                <h3>💡 Tips to Reach Financial Freedom Faster</h3>
+                <ul>
+                    <li><strong>Increase your savings rate:</strong> Every 1% increase in savings can reduce your working years by months</li>
+                    <li><strong>Invest consistently:</strong> Dollar-cost averaging into low-cost index funds</li>
+                    <li><strong>Reduce expenses:</strong> Focus on the "big three": housing, transportation, food</li>
+                    <li><strong>Increase income:</strong> Side hustles, career advancement, or passive income streams</li>
+                    <li><strong>Optimize taxes:</strong> Use tax-advantaged accounts (401k, IRA, HSA)</li>
+                    <li><strong>Track your progress:</strong> Review and adjust quarterly</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Middle Content Ad Space -->
+        <div class="ad-space ad-content" id="ad-content">
+            <!-- AdSense In-Content Ad Unit -->
+            <!-- Recommended: Responsive or 336x280 -->
+        </div>
+
+        <!-- Educational Content for SEO -->
+        <section class="education-section">
+            <h2>Understanding Financial Independence & FIRE</h2>
+
+            <div class="faq-grid">
+                <div class="faq-item">
+                    <h3>What is FIRE?</h3>
+                    <p>FIRE stands for Financial Independence, Retire Early. It's a movement focused on extreme savings and investment to retire far earlier than traditional budgets and retirement plans would allow.</p>
+                </div>
+
+                <div class="faq-item">
+                    <h3>What is the 4% Rule?</h3>
+                    <p>The 4% rule suggests you can safely withdraw 4% of your portfolio annually in retirement without running out of money. This means you need 25x your annual expenses saved to achieve financial independence.</p>
+                </div>
+
+                <div class="faq-item">
+                    <h3>How is the FIRE Number Calculated?</h3>
+                    <p>Your FIRE number = Annual Expenses × 25 (or Annual Expenses ÷ Safe Withdrawal Rate). For example, if you spend $40,000/year, your FIRE number is $1,000,000.</p>
+                </div>
+
+                <div class="faq-item">
+                    <h3>What's a Good Savings Rate?</h3>
+                    <p>The higher your savings rate, the faster you'll reach FIRE. A 20% savings rate means ~37 years to retirement, while 50% means ~17 years, and 70% means ~8.5 years.</p>
+                </div>
+
+                <div class="faq-item">
+                    <h3>What Returns Should I Expect?</h3>
+                    <p>Historical stock market returns (S&P 500) average around 10% annually. However, it's conservative to plan for 7-8% to account for inflation and market volatility.</p>
+                </div>
+
+                <div class="faq-item">
+                    <h3>Types of FIRE</h3>
+                    <p><strong>Lean FIRE:</strong> Minimal expenses, frugal lifestyle<br>
+                    <strong>Fat FIRE:</strong> Comfortable lifestyle with higher expenses<br>
+                    <strong>Barista FIRE:</strong> Part-time work to supplement investments<br>
+                    <strong>Coast FIRE:</strong> Enough saved to coast to traditional retirement</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bottom Ad Space -->
+        <div class="ad-space ad-footer" id="ad-footer">
+            <!-- AdSense Footer Ad Unit -->
+            <!-- Recommended: Responsive or 728x90 -->
+        </div>
+
+        <!-- CTA Section -->
+        <section class="cta-section">
+            <h2>Start Your Journey to Financial Freedom Today</h2>
+            <p>Bookmark this calculator and check back monthly to track your progress toward financial independence!</p>
+            <div class="share-buttons">
+                <button onclick="shareCalculator('twitter')">Share on Twitter</button>
+                <button onclick="shareCalculator('facebook')">Share on Facebook</button>
+                <button onclick="shareCalculator('linkedin')">Share on LinkedIn</button>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 StedoCLI. All rights reserved. | <a href="https://stedocli.com">Visit StedoCLI.com</a> | <a href="https://mybasicllc.com">MyBasicLLC.com</a></p>
+            <p class="disclaimer">Disclaimer: This calculator provides estimates for educational purposes only. Actual results may vary. Consult with a financial advisor for personalized advice.</p>
+        </div>
+    </footer>
+
+    <!-- Calculator Script -->
+    <script src="calculator.js"></script>
+
+    <!-- Schema.org structured data for SEO -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Financial Freedom Calculator",
+        "description": "Free FIRE calculator to calculate when you can achieve financial independence and retire early",
+        "url": "https://stedocli.com/calculator",
+        "applicationCategory": "FinanceApplication",
+        "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+        }
+    }
+    </script>
+</body>
+</html>
